@@ -1,0 +1,123 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loading_panel"]
+bg_color = Color(0.0627451, 0.0823529, 0.0588235, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.564706, 0.666667, 0.462745, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_background"]
+bg_color = Color(0.109804, 0.137255, 0.101961, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.423529, 0.694118, 0.423529, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_debug_panel"]
+bg_color = Color(0.02, 0.04, 0.03, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.6, 0.47, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="world_hud" type="Node"]
+script = ExtResource("1_hud")
+
+[node name="loading_layer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="loading_backdrop" type="ColorRect" parent="loading_layer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="loading_panel" type="PanelContainer" parent="loading_layer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loading_panel")
+
+[node name="loading_content" type="VBoxContainer" parent="loading_layer/loading_panel"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="loading_title" type="Label" parent="loading_layer/loading_panel/loading_content"]
+text = "Charting The World"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+modulate = Color(0.956863, 0.929412, 0.733333, 1)
+
+[node name="loading_status_label" type="Label" parent="loading_layer/loading_panel/loading_content"]
+text = "Preparing startup"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+modulate = Color(0.776471, 0.854902, 0.670588, 1)
+
+[node name="loading_progress_bar" type="ProgressBar" parent="loading_layer/loading_panel/loading_content"]
+custom_minimum_size = Vector2(430, 26)
+value = 0.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+
+[node name="loading_progress_label" type="Label" parent="loading_layer/loading_panel/loading_content"]
+text = "0%"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+modulate = Color(0.678431, 0.737255, 0.615686, 1)
+
+[node name="debug_layer" type="CanvasLayer" parent="."]
+layer = 90
+
+[node name="debug_panel" type="PanelContainer" parent="debug_layer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 360.0
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_debug_panel")
+
+[node name="debug_label" type="Label" parent="debug_layer/debug_panel"]
+text = "Locating player..."
+vertical_alignment = 0
+autowrap_mode = 0
+theme_override_font_sizes/font_size = 15
+modulate = Color(0.92, 0.95, 0.88, 1)

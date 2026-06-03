@@ -11,8 +11,21 @@ config_version=5
 [application]
 
 config/name="BingoTurtle"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+world_manager="*res://autoload/world_manager.gd"
+world_generator="*res://autoload/world_generator.gd"
+world_gen="*res://autoload/world_gen.gd"
+world_features="*res://autoload/world_features.gd"
+world_query="*res://autoload/world_query.gd"
+entity_manager="*res://autoload/entity_manager.gd"
+fog_manager="*res://autoload/fog_manager.gd"
+resource_manager="*res://autoload/resource_manager.gd"
+game_manager="*res://autoload/game_manager.gd"
 
 [rendering]
 

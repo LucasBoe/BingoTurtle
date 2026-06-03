@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddleowkkf0vtg"]
+
+[ext_resource type="Script" uid="uid://8il3skv2481x" path="res://scripts/follower_npc.gd" id="1_f0l1w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h1s7o"]
+
+[node name="follower_npc" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_f0l1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_h1s7o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
